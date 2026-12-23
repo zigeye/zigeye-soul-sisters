@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draft — zigeye's Soul Sisters</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141619;color:#eee;font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;background:#292d33;border-bottom:1px solid #454952}header strong{color:#f4cb7f}header span{color:#d0d3d9;flex:1}button,a{color:#eee;font:inherit}button{background:#41464e;border:1px solid #585d65;border-radius:5px;padding:6px 12px;cursor:pointer}iframe{border:0;flex:1;width:100%;min-height:0}
+</style>
+</head>
+<body>
+<header><strong>WORKING DRAFT</strong><span id="status" role="status">Loading...</span><button id="refresh" type="button">Refresh draft</button><a href="./">Published guide</a></header>
+<iframe title="Working sideboard guide" id="preview" sandbox="allow-scripts"></iframe>
+<script>
+const status = document.getElementById('status');
+const preview = document.getElementById('preview');
+const refresh = document.getElementById('refresh');
+async function loadDraft() {
+  refresh.disabled = true;
+  status.textContent = 'Loading...';
+  try {
+    const response = await fetch('https://raw.githubusercontent.com/zigeye/zigeye-soul-sisters/draft/index.html?t=' + Date.now(), {cache:'no-store'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    preview.srcdoc = await response.text();
+    status.textContent = 'Loaded ' + new Date().toLocaleTimeString();
+  } catch (error) {
+    status.textContent = 'Could not load the draft. Try Refresh draft.';
+  } finally {
+    refresh.disabled = false;
+  }
+}
+refresh.addEventListener('click', loadDraft);
+loadDraft();
+</script>
+</body>
+</html>
