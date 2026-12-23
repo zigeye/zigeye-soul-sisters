@@ -15,13 +15,17 @@
 const status = document.getElementById('status');
 const preview = document.getElementById('preview');
 const refresh = document.getElementById('refresh');
+let previewUrl;
 async function loadDraft() {
   refresh.disabled = true;
   status.textContent = 'Loading...';
   try {
     const response = await fetch('https://raw.githubusercontent.com/zigeye/zigeye-soul-sisters/draft/index.html?t=' + Date.now(), {cache:'no-store'});
     if (!response.ok) throw new Error('HTTP ' + response.status);
-    preview.srcdoc = await response.text();
+    const newUrl = URL.createObjectURL(new Blob([await response.text()], {type: 'text/html'}));
+    preview.src = newUrl;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = newUrl;
     status.textContent = 'Loaded ' + new Date().toLocaleTimeString();
   } catch (error) {
     status.textContent = 'Could not load the draft. Try Refresh draft.';
